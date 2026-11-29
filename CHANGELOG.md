@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.4 (2026-11-28)
+
+- 兼容性复核：对照宿主 dsh `0.2.2-rc.5`（2026-11-28 实测）逐项复核本插件用到的全部宿主接缝——
+  `ctx.skills.register/snapshot/get`、`ctx.tools.schemas/restrict`、`ctx.systemPrompt.section/context/assemble`、
+  `ctx.agents.get/list` 与 `agent/created` 事件、`ctx.sessionQuery.listEvents/listSessions`、
+  `webServer.register` 前缀路由（仍在 token 墙外、须自鉴权，插件已有回环 + Host 校验）、
+  客户端 `conversation.input.left` 插槽与 `ctx.slots.inject`——全部仍存在且语义未变
+  （rc.5 包 .d.ts 实证 + dev-kb 文档）；无破坏性变更，无需代码改动；
+- 清理：从 `peerDependencies` 移除 `@deepseek-ai/cordis`（源码从未 import cordis；dsh 兼容闸门
+  不检查该包的 peer，留着只会在全新 profile 安装时打印 peer 警告）；
+- 文档：兼容性一节同步 0.2.2-rc.5 复核结论；安装命令改用通用 profile 占位符；修正英文 README 中
+  dsh-notify 已过时的「托盘图标」描述（该插件 0.2.0 起移除托盘）与快速上手里已下架的示例插件名；
+  重启措辞适配桌面端。
+
 ## 0.1.3 (2026-09-10)
 
 - 安全：HTTP 路由加固——`remoteAddress` 为空不再放行；新增 `Host` 头校验

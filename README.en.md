@@ -33,13 +33,13 @@ After installing you will see:
 ## Install
 
 ```powershell
-dsh plugin --profile web add dsh-plugin-context-trim
+dsh plugin --profile <your-profile> add dsh-plugin-context-trim
 ```
 
 Or from GitHub:
 
 ```powershell
-dsh plugin --profile web add github:Pasumao/dsh-plugin-context-trim
+dsh plugin --profile <your-profile> add github:Pasumao/dsh-plugin-context-trim
 ```
 
 From source (development / debugging):
@@ -51,7 +51,7 @@ npm install
 # mount into the profile via link: (same mechanism as dsh.profile.bundles)
 ```
 
-Restart dsh (launcher) and refresh the browser. The package ships its own `cordis.patch.yml`
+Restart dsh (Desktop app: restart the app; other combos: restart the dsh process) and refresh the page. The package ships its own `cordis.patch.yml`
 and mounts through `dsh.profile.bundles` — no manual configuration of any kind. Host-side
 changes need a dsh restart; client-side changes need a browser reload.
 
@@ -60,7 +60,7 @@ changes need a dsh restart; client-side changes need a browser reload.
 1. Open a session and click the **funnel button** — the tree lists every plugin that can
    influence the model's context;
 2. Expand a group you don't want and **batch-uncheck** it with the group checkbox
-   (e.g. the whole `dsh-plugin-nonebot-kb` group); the footer shows "trimmed N items,
+   (e.g. the whole `dsh-plugin-dev-kb` group); the footer shows "trimmed N items,
    roughly X fewer chars per step";
 3. Hit **Apply** — effective immediately in this session. **Save as default** stores the
    selection as the workspace template for every new session.
@@ -112,8 +112,9 @@ included) from the global view, overriding only `modelInvocable`.
 
 ## Compatibility
 
-- Targets dsh `0.1.2-rc.1` (official documented seams only: `ctx.skills` /
-  `ctx.tools.restrict` / `ctx.systemPrompt` / `ctx.webServer` / the slot system)
+- Initially targeted dsh `0.1.2-rc.1`; re-checked item by item against host `0.2.2-rc.5` on 2026-11-28:
+  every seam this plugin uses (`ctx.skills` / `ctx.tools.restrict` / `ctx.systemPrompt` / `ctx.webServer` /
+  the slot system) is an officially documented extension point and remains unchanged in the current host
 - Pure plugin (host + client bundle), no core-package edits; Node ≥ 18, zero runtime deps
 
 ## Safety & limitations
@@ -150,13 +151,13 @@ Part of the **Pasumao dsh plugin ecosystem**:
 
 | Plugin (npm) | GitHub | Description |
 |---|---|---|
-| [dsh-notify](https://www.npmjs.com/package/dsh-notify) | [GitHub](https://github.com/Pasumao/dsh-plugin-notify) | Native Windows notifications + tray icon |
-| [dsh-plugin-choice-refresh](https://www.npmjs.com/package/dsh-plugin-choice-refresh) | [GitHub](https://github.com/Pasumao/dsh-plugin-choice-refresh) | Choice enhancements: regenerate / more options |
+| [dsh-notify](https://www.npmjs.com/package/dsh-notify) | [GitHub](https://github.com/Pasumao/dsh-plugin-notify) | Native Windows notifications |
 | [dsh-plugin-dev-kb](https://www.npmjs.com/package/dsh-plugin-dev-kb) | [GitHub](https://github.com/Pasumao/dsh-plugin-dev-kb) | dsh plugin-dev knowledge base (full docs mirror + skill) |
 | [dsh-plugin-image-tools](https://www.npmjs.com/package/dsh-plugin-image-tools) | [GitHub](https://github.com/Pasumao/dsh-plugin-image-tools) | Image choice cards / inline images / blind-model image saving |
 | [dsh-plugin-table-zoom](https://www.npmjs.com/package/dsh-plugin-table-zoom) | [GitHub](https://github.com/Pasumao/dsh-plugin-table-zoom) | Floating viewer for long chat tables |
 | [dsh-plugin-windows-guard](https://www.npmjs.com/package/dsh-plugin-windows-guard) | [GitHub](https://github.com/Pasumao/dsh-plugin-windows-guard) | Windows pitfall guard: rules + encoding diagnostics |
-| [dsh-plugin-workbench](https://www.npmjs.com/package/dsh-plugin-workbench) | [GitHub](https://github.com/Pasumao/dsh-plugin-workbench) | VS Code-style workspace file explorer |
+| [dsh-plugin-future-session](https://www.npmjs.com/package/dsh-plugin-future-session) | [GitHub](https://github.com/Pasumao/dsh-plugin-future-session) | Real/future sessions: tool calls are executed by a future session inheriting the full context; the main context keeps only the conclusion |
+| [dsh-plugin-agentos](https://www.npmjs.com/package/dsh-plugin-agentos) | [GitHub](https://github.com/Pasumao/dsh-plugin-agentos) | Agent OS scheduling gateway: concurrency / queues / retries / graceful shutdown + mixed-channel smart scheduling |
 
 > See [Pasumao · dsh plugins](https://github.com/Pasumao) for the rest of the series;
 > stars are appreciated.

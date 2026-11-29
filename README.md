@@ -26,13 +26,13 @@
 ## 安装
 
 ```powershell
-dsh plugin --profile web add dsh-plugin-context-trim
+dsh plugin --profile <你的 profile> add dsh-plugin-context-trim
 ```
 
 或从 GitHub 安装：
 
 ```powershell
-dsh plugin --profile web add github:Pasumao/dsh-plugin-context-trim
+dsh plugin --profile <你的 profile> add github:Pasumao/dsh-plugin-context-trim
 ```
 
 源码安装（本地开发 / 调试）：
@@ -44,13 +44,13 @@ npm install
 # 以 link: 方式挂载进 profile（与 dsh.profile.bundles 同机制）
 ```
 
-装完重启 dsh（launcher）并刷新浏览器。包自带 `cordis.patch.yml` 挂载行，经 `dsh.profile.bundles`
+装完重启 dsh（桌面端重启应用即可；其余组合重启 dsh 进程）并刷新页面。包自带 `cordis.patch.yml` 挂载行，经 `dsh.profile.bundles`
 自动应用，无需手动改任何配置。host 侧代码改动需重启 dsh；client 侧改动浏览器强刷即可。
 
 ## 快速上手
 
 1. 新建一个会话，点击输入栏左下角的**漏斗按钮**——弹窗列出所有能影响模型上下文的插件；
-2. 展开不想注入的插件组，点组行勾选框**批量取消**（如 `dsh-plugin-nonebot-kb` 整组），
+2. 展开不想注入的插件组，点组行勾选框**批量取消**（如 `dsh-plugin-dev-kb` 整组），
    底部实时显示「已裁剪 N 项，预计每步请求减少约 X 字符」；
 3. 点**「应用」**——本会话立即生效，模型上下文里不再出现这些内容；点**「存为默认」**
    可把当前勾选保存为该工作区新会话的默认模板。
@@ -98,8 +98,9 @@ agent.ctx 服务属性受 inject 白名单保护）；agent 销毁时 cordis eff
 
 ## 兼容性
 
-- 目标版本 dsh `0.1.2-rc.1`（API 均为官方文档化扩展点：`ctx.skills` / `ctx.tools.restrict` /
-  `ctx.systemPrompt` / `ctx.webServer` / 插槽系统）
+- 最初目标 dsh `0.1.2-rc.1`；2026-11-28 对照宿主 `0.2.2-rc.5` 逐项复核：本插件用到的宿主接缝
+  （`ctx.skills` / `ctx.tools.restrict` / `ctx.systemPrompt` / `ctx.webServer` / 插槽系统）均为官方
+  文档化扩展点，在当前宿主上原样可用
 - 纯插件实现（host + client bundle），不改 dsh 核心包；Node ≥ 18，零运行时依赖
 
 ## 安全与限制
@@ -131,12 +132,12 @@ agent.ctx 服务属性受 inject 白名单保护）；agent 销毁时 cordis eff
 | 插件（npm） | GitHub | 说明 |
 |---|---|---|
 | [dsh-notify](https://www.npmjs.com/package/dsh-notify) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-notify) | Windows 原生通知  |
-| [dsh-plugin-choice-refresh](https://www.npmjs.com/package/dsh-plugin-choice-refresh) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-choice-refresh) | 选择增强：重新生成选项 / 更多选项 |
 | [dsh-plugin-dev-kb](https://www.npmjs.com/package/dsh-plugin-dev-kb) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-dev-kb) | 插件开发知识库（官方文档完整镜像 + 技能） |
 | [dsh-plugin-image-tools](https://www.npmjs.com/package/dsh-plugin-image-tools) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-image-tools) | 图片选择卡 / 回复内嵌图 / 盲模型收图 |
 | [dsh-plugin-table-zoom](https://www.npmjs.com/package/dsh-plugin-table-zoom) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-table-zoom) | 聊天长表格浮窗查看 + 一键复制 Markdown |
 | [dsh-plugin-windows-guard](https://www.npmjs.com/package/dsh-plugin-windows-guard) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-windows-guard) | Windows 环境防坑：守则技能 + 编码诊断修复 |
 | [dsh-plugin-future-session](https://www.npmjs.com/package/dsh-plugin-future-session) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-future-session) | 现实/未来会话：工具调用由继承全部上下文的未来会话代执行，主上下文只保留结论 |
+| [dsh-plugin-agentos](https://www.npmjs.com/package/dsh-plugin-agentos) | [GitHub 仓库](https://github.com/Pasumao/dsh-plugin-agentos) | Agent OS 调度网关：并发/队列/重试/优雅停机 + 混合通道智能调度 |
 
 > 本系列其余插件见 [Pasumao · dsh 插件](https://github.com/Pasumao)；觉得好用欢迎到 GitHub 点 ⭐。
 
